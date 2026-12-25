@@ -1,5 +1,7 @@
 # 拼多多 AI 客服助手
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 **自动监听拼多多商家客服消息 → 调用 DeepSeek AI 生成回复 → 自动发送。** 24小时在线，买家消息秒回。
 
 ---
