@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var SERVER = "http://34.81.122.137:5000";
+  var SERVER = "http://127.0.0.1:5000";
   var autoReply = true;
   var busy = false;
   var seen = new Set();
