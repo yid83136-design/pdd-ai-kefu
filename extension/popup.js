@@ -31,7 +31,7 @@
   // ---- 保存配置 ----
   saveBtn.addEventListener("click", function () {
     var apiKey = apiKeyInput.value.trim();
-    var serverUrl = serverUrlInput.value.trim() || "http://34.81.122.137:5000";
+    var serverUrl = serverUrlInput.value.trim() || "http://127.0.0.1:5000";
     var prompt = promptInput.value.trim();
 
     if (!serverUrl) {
@@ -79,7 +79,7 @@
 
   // ---- 测试连接 ----
   testBtn.addEventListener("click", function () {
-    var serverUrl = serverUrlInput.value.trim() || "http://34.81.122.137:5000";
+    var serverUrl = serverUrlInput.value.trim() || "http://127.0.0.1:5000";
     showStatus("正在测试连接...", "info");
 
     fetch(serverUrl + "/api/health")
