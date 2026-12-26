@@ -28,9 +28,11 @@ jobs:
           python -m py_compile server.py pdd_ai_kefu.py create_icon.py
           python -c "import json; m=json.load(open('extension/manifest.json', encoding='utf-8')); assert m.get('manifest_version')==3, 'Expected MV3'; print('Manifest V3 OK:', m.get('name'), m.get('version'))"
 
-      - name: Secret leak guard (block hardcoded sk- keys)
+      - name: Secret leak guard (block hardcoded sk- keys, ignore placeholders)
         run: |
-          if grep -RInE "sk-[A-Za-z0-9]{20,}" --exclude-dir=.git . ; then
+          MATCHES=$(grep -RInE "sk-[A-Za-z0-9]{20,}" --exclude-dir=.git . | grep -vE "sk-x{10,}|sk-your-" || true)
+          if [ -n "$MATCHES" ]; then
+            echo "$MATCHES"
             echo "::error::Potential hardcoded API key detected!"
             exit 1
           fi
