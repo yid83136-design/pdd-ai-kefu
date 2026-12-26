@@ -1,12 +1,33 @@
-# 拼多多 AI 客服助手
+# 拼多多 AI 客服助手 | Pinduoduo AI Customer Service Assistant
 
 [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+[![CI & Release Packager](https://github.com/yid83136-design/pdd-ai-kefu/actions/workflows/ci-and-release.yml/badge.svg)](https://github.com/yid83136-design/pdd-ai-kefu/actions/workflows/ci-and-release.yml)
+[![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](extension/manifest.json)
+[![DeepSeek](https://img.shields.io/badge/Powered%20by-DeepSeek-4D6BFE)](https://platform.deepseek.com)
 
 **自动监听拼多多商家客服消息 → 调用 DeepSeek AI 生成回复 → 自动发送。** 24小时在线，买家消息秒回。
 
 ---
 
 ## 系统架构
+
+```mermaid
+sequenceDiagram
+    participant Buyer as 买家 (拼多多客户端)
+    participant Page as 商家网页后台 (mms.pinduoduo.com)
+    participant Ext as Chrome 插件 (content.js)
+    participant Srv as Flask 服务端 (server.py)
+    participant LLM as DeepSeek API
+
+    Buyer->>Page: 发送咨询消息
+    Ext->>Page: MutationObserver + 动态边距识别买家消息
+    Ext->>Srv: POST /api/chat (消息 + 会话上下文)
+    Srv->>LLM: 注入 25+ 电商话术体系 + 店铺提示词
+    LLM-->>Srv: 生成拟人客服回复
+    Srv-->>Ext: 返回回复文本
+    Ext->>Page: 模拟真人逐字输入并触发发送
+    Page-->>Buyer: 秒级收到客服回复
+```
 
 ```
 买家在拼多多发消息
@@ -249,3 +270,13 @@ systemctl status pdd-kefu
 - **后端**：Python Flask + Gunicorn
 - **AI**：DeepSeek Chat API（兼容 OpenAI 格式）
 - **部署**：Linux systemd 服务
+
+---
+
+## 🌐 English Summary
+
+**`pdd-ai-kefu`** is a 24/7 automated AI customer-service assistant for Pinduoduo merchants, combining a **Chrome Manifest V3 extension** (`extension/`) with a lightweight **Python Flask backend** (`server.py`) powered by **DeepSeek Chat API**.
+
+- **Smart Buyer-Message Detection**: Dynamically computes chat bubble geometry & React container switches (`v3.7`) to distinguish buyer inquiries from merchant replies without missing rapid messages.
+- **25+ E-Commerce Scenarios Built-In**: Pre-tuned prompt system covering sizing, shipping, after-sales, pricing, and custom store prompts configurable directly from the extension popup.
+- **Automated Release Bundles**: GitHub Actions automatically validates Manifest V3 & Python syntax and packages ready-to-use `chrome-extension.zip` and `server-bundle.zip` artifacts.
